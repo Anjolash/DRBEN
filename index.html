@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Innovators Hub – Walsall Healthcare NHS Trust</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ████ STAFF PAGE ████ -->
+<div class="page active" id="page-staff">
+
+  <header class="nhs-header">
+    <div class="nhs-header-inner">
+      <div class="nhs-logo-area">
+        <div class="nhs-logo-box"><span class="nhs-logo-text">NHS</span></div>
+        <div class="nhs-trust-name">
+          Walsall Healthcare NHS Trust
+          <span>Clinical Support Services</span>
+        </div>
+      </div>
+      <button class="manager-link" onclick="showPage('page-login')">Manager Access</button>
+    </div>
+  </header>
+
+  <div class="hero-banner">
+    <div class="hero-inner">
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        CSS Staff Innovation Programme
+      </div>
+      <h1 class="hero-title">CSS <span class="accent">Innovators</span> Hub</h1>
+      <p class="hero-sub">Your ideas make our services better. Share a suggestion to improve patient pathways, service delivery, safety, or staff wellbeing — every voice counts.</p>
+      <div class="dept-chips">
+        <span class="dchip">🔬 Radiology / Imaging</span>
+        <span class="dchip">🧬 Retained Pathology</span>
+        <span class="dchip">🩸 Haematology</span>
+        <span class="dchip">📊 Clinical Measurement</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-wrap">
+
+    <div class="success-box" id="success-box">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h2>Thank you — your idea has been submitted!</h2>
+      <p>Your idea has been received by the CSS Innovators Hub. The Group Manager will review all submissions. Your contribution helps shape the future of our services at Walsall Healthcare NHS Trust.</p>
+      <button class="nhs-btn-secondary" onclick="resetForm()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Submit Another Idea
+      </button>
+    </div>
+
+    <div class="nhs-card anim" id="form-card">
+      <div class="card-heading">Share Your Idea</div>
+      <div class="card-sub">Fill in the form below. Fields marked * are required.</div>
+
+      <div class="identity-section">
+        <div class="identity-label">How would you like to submit?</div>
+        <div class="id-toggle">
+          <button class="id-btn active" id="btn-named" onclick="setId('named')">👤 Include My Name</button>
+          <button class="id-btn" id="btn-anon" onclick="setId('anon')">🔒 Submit Anonymously</button>
+        </div>
+        <div class="anon-callout" id="anon-callout">
+          <strong>Anonymous submission:</strong> Your name and job title will not be recorded or shared. Your idea will be reviewed purely on its merits.
+        </div>
+      </div>
+
+      <div class="named-fields" id="named-fields">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="nhs-label" for="f-name">Full Name</label>
+            <input class="nhs-input" type="text" id="f-name" placeholder="e.g. Jamie Smith" autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label class="nhs-label" for="f-role">Job Title / Role</label>
+            <input class="nhs-input" type="text" id="f-role" placeholder="e.g. Radiographer, BMS, HCA">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row full" style="margin-bottom:20px;">
+        <div class="form-group">
+          <label class="nhs-label" for="f-dept">Department *</label>
+          <select class="nhs-input" id="f-dept">
+            <option value="">— Please select your department —</option>
+            <option>Radiology/Imaging</option>
+            <option>Retained Pathology</option>
+            <option>Haematology</option>
+            <option>Clinical Measurement</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="cat-heading">Category of idea *</div>
+      <div class="cat-grid">
+        <button class="cat-btn" onclick="selCat(this,'Service Improvement')">🔧 Service Improvement</button>
+        <button class="cat-btn" onclick="selCat(this,'Patient Pathway')">🏥 Patient Pathway</button>
+        <button class="cat-btn" onclick="selCat(this,'Staff Wellbeing')">💚 Staff Wellbeing</button>
+        <button class="cat-btn" onclick="selCat(this,'Efficiency')">⚡ Efficiency</button>
+        <button class="cat-btn" onclick="selCat(this,'Safety')">🛡️ Safety</button>
+        <button class="cat-btn" onclick="selCat(this,'Technology')">💻 Technology</button>
+        <button class="cat-btn" onclick="selCat(this,'Training &amp; Development')">📚 Training &amp; Dev</button>
+        <button class="cat-btn" onclick="selCat(this,'Other')">💡 Other</button>
+      </div>
+
+      <div class="form-row full" style="margin-bottom:20px;">
+        <div class="form-group">
+          <label class="nhs-label" for="f-title">Idea Title *</label>
+          <div class="nhs-hint">A short, clear title for your idea (max 80 characters)</div>
+          <input class="nhs-input" type="text" id="f-title" placeholder="e.g. Digital pre-assessment questionnaire for CT patients" maxlength="80">
+        </div>
+      </div>
+
+      <div class="form-row full">
+        <div class="form-group">
+          <label class="nhs-label" for="f-body">Describe Your Idea *</label>
+          <div class="nhs-hint">What is the problem or opportunity? What is your proposed solution? How would it benefit patients or staff?</div>
+          <textarea class="nhs-input" id="f-body" maxlength="700"
+            oninput="document.getElementById('cc').textContent=this.value.length+' / 700'"></textarea>
+          <span class="char-hint" id="cc">0 / 700</span>
+        </div>
+      </div>
+
+      <button class="nhs-btn-primary" onclick="submitIdea()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Submit Idea to CSS Innovators Hub
+      </button>
+    </div>
+
+    <div class="qr-card anim anim-d1">
+      <div class="qr-text">
+        <div class="qr-eyebrow">📱 Share with colleagues</div>
+        <h3>Scan to access this page</h3>
+        <p>Print this QR code and display it in your department's staff room or notice board so all CSS colleagues can contribute their ideas.</p>
+        <span class="qr-dl" onclick="downloadQR()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          Download QR Code (PNG)
+        </span>
+      </div>
+      <div class="qr-img-wrap">
+        <div id="qrcode"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="nhs-footer">
+    CSS Innovators Hub &nbsp;|&nbsp; Walsall Healthcare NHS Trust &nbsp;|&nbsp; Clinical Support Services Group
+  </footer>
+</div>
+
+
+<!-- ████ LOGIN PAGE ████ -->
+<div class="page" id="page-login">
+  <div class="login-outer">
+    <header class="nhs-header">
+      <div class="nhs-header-inner">
+        <div class="nhs-logo-area">
+          <div class="nhs-logo-box"><span class="nhs-logo-text">NHS</span></div>
+          <div class="nhs-trust-name">Walsall Healthcare NHS Trust<span>CSS Innovators Hub – Manager Login</span></div>
+        </div>
+      </div>
+    </header>
+    <div class="login-body">
+      <div class="login-card">
+        <h2>Manager Access</h2>
+        <p>This area is restricted to the CSS Group Manager only. Please enter your password to access the ideas dashboard.</p>
+        <div class="pw-wrap">
+          <input class="nhs-input" type="password" id="pw-input" placeholder="Enter your password" onkeydown="if(event.key==='Enter')doLogin()">
+          <button class="pw-toggle" onclick="togglePw()" title="Show/hide password">
+            <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <div class="login-error" id="login-error">Incorrect password. Please try again.</div>
+        <button class="login-btn" onclick="doLogin()">Access Manager Dashboard →</button>
+        <span class="back-link" onclick="showPage('page-staff')">← Back to Staff Submission</span>
+      </div>
+    </div>
+    <footer class="nhs-footer">Walsall Healthcare NHS Trust &nbsp;|&nbsp; Restricted Manager Access</footer>
+  </div>
+</div>
+
+
+<!-- ████ ADMIN DASHBOARD ████ -->
+<div class="page" id="page-admin">
+
+  <header class="admin-header-bar">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+      <div class="nhs-logo-area">
+        <div class="nhs-logo-box"><span class="nhs-logo-text">NHS</span></div>
+        <div class="nhs-trust-name" style="color:white;">
+          Walsall Healthcare NHS Trust
+          <span>CSS Innovators Hub — Manager Dashboard</span>
+        </div>
+      </div>
+      <span class="admin-badge">⚙ Manager View</span>
+    </div>
+    <div class="admin-header-actions">
+      <button class="admin-btn-export" onclick="exportCSV()">⬇ Export CSV</button>
+      <button class="admin-btn-ghost" onclick="logout()">Log Out</button>
+    </div>
+  </header>
+
+  <div class="admin-main-wrap">
+    <div class="admin-stats" id="admin-stats"></div>
+
+    <div class="admin-controls">
+      <div class="filter-row">
+        <button class="fchip on" onclick="aFilter('All',this)">All Depts</button>
+        <button class="fchip" onclick="aFilter('Radiology/Imaging',this)">Radiology</button>
+        <button class="fchip" onclick="aFilter('Retained Pathology',this)">Pathology</button>
+        <button class="fchip" onclick="aFilter('Haematology',this)">Haematology</button>
+        <button class="fchip" onclick="aFilter('Clinical Measurement',this)">Clin. Measurement</button>
+      </div>
+      <select class="sort-sel" id="sort-sel" onchange="renderAdmin()">
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+        <option value="dept">By Department</option>
+        <option value="cat">By Category</option>
+      </select>
+    </div>
+
+    <div class="ideas-list" id="admin-list"></div>
+  </div>
+
+  <footer class="nhs-footer">
+    CSS Innovators Hub &nbsp;|&nbsp; Walsall Healthcare NHS Trust &nbsp;|&nbsp; Manager Dashboard
+  </footer>
+</div>
+
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toast-msg">Done!</span>
+</div>
+
+<!-- DELETE MODAL -->
+<div class="modal-ov" id="del-modal">
+  <div class="modal-box">
+    <h3>Delete This Idea?</h3>
+    <p>This will permanently remove the idea from the hub. This action cannot be undone.</p>
+    <div class="modal-btns">
+      <button class="m-cancel" onclick="closeModal()">Cancel</button>
+      <button class="m-del" onclick="confirmDelete()">Yes, Delete</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
